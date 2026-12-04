@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launcher icon. Replace ic_launcher_foreground.xml and this colour when
+         the real logo arrives; nothing else references them. -->
+    <color name="ic_launcher_background">#F7FAFC</color>
+
+    <!-- UI palette. Dark by default: this runs for long stretches outdoors,
+         and a dark screen costs less battery on OLED and is less dazzling for
+         a partially sighted user at night. -->
+    <color name="va_background">#0B1F2A</color>
+    <color name="va_surface">#13303D</color>
+    <color name="va_text">#F2FAFF</color>
+    <color name="va_muted">#9FBDCC</color>
+    <color name="va_start">#1DB954</color>
+    <color name="va_stop">#E03B2F</color>
+    <color name="va_accent">#35C4E8</color>
+</resources>

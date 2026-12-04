@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vision Assist v2</string>
+    <string name="diagnostics_name">Vision Assist Diagnostics</string>
+
+    <!-- Spoken by TalkBack and shown on the controls. Phrased as actions
+         because that is what a screen reader announces. -->
+    <string name="start_detection">Start detection</string>
+    <string name="stop_detection">Stop detection</string>
+    <string name="start_again">Start again</string>
+    <string name="start_hint">Double tap anywhere to begin</string>
+    <string name="previous_runs">Previous runs</string>
+    <string name="back">Back</string>
+</resources>

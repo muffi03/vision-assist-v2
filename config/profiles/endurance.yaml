@@ -1,0 +1,51 @@
+# Named operating profile: ENDURANCE (FR-E9)
+#
+# STATUS: PLACEHOLDER. Seeded from SRS defaults, not from measurement.
+# Regenerate from the Pareto analysis (FR-E8) once the matrix has run:
+#   python -m research.analysis.pareto --select power --out config/profiles/endurance.yaml
+#
+# Intent: trade accuracy for sustained throughput and battery life. The
+# reduced input resolution and slower depth/segmentation rates are the two
+# levers R-1 and R-2 are mitigated with; NFR-A5 caps the accuracy loss the
+# selected configuration is allowed to incur at 5%.
+
+name: endurance
+
+models:
+  detectorVariant: yolov8n-int8-ptq
+  depthVariant: midas-small-int8-ptq
+  segmenterVariant: deeplabv3-mnv3-int8-qat
+
+rates:
+  detectEveryNthFrame: 1
+  depthEveryNthFrame: 4
+  segmentEveryNthFrame: 8
+
+capture:
+  inputWidth: 416
+  inputHeight: 416
+  ringBufferFrames: 3
+  stalenessThresholdMillis: 450
+
+fusion:
+  maxRangeMetres: 5.0
+  corridorHalfWidthMetres: 0.75
+  maxConcurrentCues: 2
+  minTrackAgeFrames: 4
+  depthConfidenceFloor: 0.45
+
+audio:
+  maxRepetitionRateHz: 10.0
+  minRepetitionRateHz: 1.0
+  speechSuppressionDbSpl: 70.0
+  # Hearing-safety ceiling (NFR-S1). Identical across all profiles by design —
+  # a power profile must never be permitted to trade safety for battery.
+  maxOutputDbSpl: 85.0
+  vocabularyId: default
+  speechVerbosity: 1
+
+calibration:
+  scale: 1.0
+  shift: 0.0
+  cameraHeightMetres: 1.55
+  horizontalFovDegrees: 70.0

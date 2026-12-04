@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Module A (FR-A1): LiveActivity drives the pipeline from the rear camera.
+         Not required, so the model check still installs on a device without one. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <!-- Ambient SPL for adaptive gain and speech gating (FR-D4, FR-D6, HI-3).
+         Nothing is recorded or stored: the monitor reads RMS and discards. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.VisionAssist">
+
+        <!-- The live pipeline is the app. It opens on its own start screen and
+             does not touch the camera until the user asks it to, so it is safe
+             as the launcher entry even on a device without one. -->
+        <activity
+            android:name=".LiveActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- Diagnostics, launched explicitly over adb. It was the launcher
+             entry while the live pipeline was still being brought up; it is
+             not what anyone should open from the home screen now. -->
+        <activity
+            android:name=".ModelCheckActivity"
+            android:exported="true"
+            android:label="@string/diagnostics_name"/>
+    </application>
+</manifest>

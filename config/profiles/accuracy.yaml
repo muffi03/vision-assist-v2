@@ -1,0 +1,51 @@
+# Named operating profile: ACCURACY (FR-E9)
+#
+# STATUS: PLACEHOLDER. The values below are seeded from the SRS defaults, not
+# from measurement. This file must be regenerated from the Pareto analysis
+# (FR-E8) once the benchmark matrix has run — until then, treat every number
+# here as an assumption rather than a result.
+#
+# Regenerate with:
+#   python -m research.analysis.pareto --select accuracy --out config/profiles/accuracy.yaml
+
+name: accuracy
+
+models:
+  detectorVariant: yolov8n-fp16
+  depthVariant: midas-small-fp16
+  segmenterVariant: deeplabv3-mnv3-fp16
+
+rates:
+  detectEveryNthFrame: 1
+  depthEveryNthFrame: 2
+  segmentEveryNthFrame: 4
+
+capture:
+  inputWidth: 640
+  inputHeight: 480
+  ringBufferFrames: 4
+  stalenessThresholdMillis: 300
+
+fusion:
+  maxRangeMetres: 6.0
+  corridorHalfWidthMetres: 0.75
+  maxConcurrentCues: 3
+  minTrackAgeFrames: 3
+  depthConfidenceFloor: 0.35
+
+audio:
+  maxRepetitionRateHz: 12.0
+  minRepetitionRateHz: 1.0
+  speechSuppressionDbSpl: 72.0
+  # Hearing-safety ceiling (NFR-S1). Do not raise without a calibrated-meter
+  # measurement and a documented safety review.
+  maxOutputDbSpl: 85.0
+  vocabularyId: default
+  speechVerbosity: 2
+
+# Populated by the calibration routine (FR-F5). UNCALIBRATED until then.
+calibration:
+  scale: 1.0
+  shift: 0.0
+  cameraHeightMetres: 1.55
+  horizontalFovDegrees: 70.0

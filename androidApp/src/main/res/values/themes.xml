@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark, no action bar. The action bar would take a strip of a screen
+         whose whole job is one large control, and dark suits a device meant to
+         run for long stretches outdoors. -->
+    <style name="Theme.VisionAssist" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/va_background</item>
+        <item name="android:statusBarColor">@color/va_background</item>
+        <item name="android:navigationBarColor">@color/va_background</item>
+    </style>
+</resources>
